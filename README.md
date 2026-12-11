@@ -32,7 +32,7 @@ Elle reprend le raisonnement d'un conseiller hypothécaire, en trois étapes :
 Il faut Python 3.
 
 ```bash
-git clone <adresse-du-depot>
+git clone https://github.com/ludovicperron/acheter-louer.git
 cd acheter-louer
 python3 -m venv .venv
 source .venv/bin/activate

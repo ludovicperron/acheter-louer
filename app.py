@@ -126,6 +126,7 @@ else:
     if cap["ratio"] > 1 / 3:
         revenu_minimum = cap["charges"] * 3
         st.error(f"❌ Charges trop élevées : il faudrait un revenu d'au moins {revenu_minimum:,.0f} CHF.")
+    st.info("Les sections suivantes restent affichées pour comparaison, mais la banque ne financerait pas cet achat.")
 
 with st.expander("Détail du calcul de la banque"):
     st.write(f"- Intérêts théoriques à 5 % : **{cap['interets']:,.0f} CHF**")
@@ -173,7 +174,8 @@ with st.expander("🧾 Effet des impôts pour l'acheteur, année par année"):
     st.caption(
         "Jusqu'en 2028, le propriétaire déclare une valeur locative et déduit ses intérêts et son entretien. "
         "Dès 2029, la valeur locative est supprimée et ces déductions aussi, sauf une déduction limitée "
-        "des intérêts pendant 10 ans pour un premier logement."
+        "des intérêts pendant 10 ans pour un premier logement. "
+        "Hypothèse : ces 10 ans comptent depuis l'année d'achat, les modalités de la réforme n'étant pas encore définitives."
     )
 
 st.header("3. Et si l'avenir est différent ?")
@@ -247,5 +249,7 @@ st.dataframe(
 st.caption(
     f"Taux de départ : SARON {taux_actuels['SARON (3 ans)']:.2f} %, fixe 5 ans {taux_actuels['Fixe 5 ans']:.2f} %, "
     f"fixe 10 ans {taux_actuels['Fixe 10 ans']:.2f} %. À chaque échéance, un taux fixe est renouvelé au SARON du moment "
-    "plus la même prime qu'aujourd'hui. L'amortissement n'est pas pris en compte ici."
+    "plus la même prime qu'aujourd'hui. Les taux évoluent au hasard, sans tendance à la hausse ni à la baisse, "
+    "entre 0,5 % et 7 %. L'amortissement n'est pas pris en compte ici."
+
 )

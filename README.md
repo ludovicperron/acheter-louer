@@ -72,6 +72,11 @@ Les résultats sont des **ordres de grandeur**, pas un conseil financier.
 - Les hausses de l'immobilier et des loyers, ainsi que le rendement des placements, sont des hypothèses à régler soi-même. La hausse de l'immobilier est celle qui pèse le plus sur le résultat.
 - Le taux hypothécaire évolue chaque année dans la simulation, comme pour une hypothèque SARON. Une hypothèque à taux fixe ne serait renégociée qu'à son échéance.
 - Les impôts sont calculés avec un taux marginal unique, à adapter à son canton et à son revenu.
+- Les taux simulés évoluent au hasard, sans tendance à la hausse ni à la baisse, entre 0,5 % et 7 %. Un scénario de hausse durable des taux n'est donc pas modélisé en tant que tel.
+- Les frais d'entretien sont estimés à 1 % du prix du bien par an, comme dans le calcul de la banque.
+- Les taux de la BNS sont des moyennes des taux affichés par les banques. Un bon dossier obtient souvent un peu moins.
+- Pour le mix d'hypothèques, l'écart entre les taux fixes et le SARON reste le même qu'aujourd'hui à chaque renouvellement, et l'amortissement n'est pas pris en compte.
+- Pour la déduction liée à un premier logement, les 10 ans sont comptés depuis l'année d'achat. Les modalités de la réforme de 2029 n'étant pas encore définitives, ce point pourrait changer.
 - Ne sont pas pris en compte : l'impôt sur la fortune, l'impôt sur les revenus des placements du locataire, l'inflation et les frais de vente du bien.
 
 ## Sources

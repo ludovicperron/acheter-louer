@@ -6,6 +6,7 @@ from capacite import capacite_financiere
 from cout import comparer
 from simulation import simuler
 from taux_bns import telecharger_taux_hypo
+from mix_hypo import comparer_mix
 
 st.set_page_config(page_title="Acheter ou louer ?", layout="wide")
 st.title("Acheter ou louer un bien en Suisse?")
@@ -13,7 +14,7 @@ st.caption("Simulateur selon les règles de financement des banques suisses. ")
 with st.expander("Comment utiliser ce simulateur", expanded=True):
     st.markdown(
         """
-**Ce que fait l'outil, en trois questions**
+**Ce que fait l'outil, en quatre questions**
 
 1. **La banque accepte-t-elle ?** Elle ne calcule pas avec le taux réel, mais avec un taux
    théorique de 5 %. Elle ajoute 1 % du prix pour l'entretien et l'amortissement de la part
@@ -25,6 +26,8 @@ with st.expander("Comment utiliser ce simulateur", expanded=True):
    qu'il n'a pas mis dans le bien, et chaque année, celui qui dépense le moins place la différence.
 3. **Et si l'avenir est différent ?** On rejoue des centaines de futurs où les taux et les prix
    de l'immobilier varient au hasard, et on compte dans combien de cas l'achat gagne.
+4. **Quel mix d'hypothèques choisir ?** On compare le SARON, les taux fixes et des combinaisons
+   des deux : coût moyen, et coût si les taux montent.
 
 **Ce que vous devez remplacer** (dans le panneau de gauche)
 
@@ -205,3 +208,44 @@ fig = px.histogram(
 fig.add_vline(x=0, line_dash="dash", annotation_text="égalité")
 fig.update_layout(yaxis_title="Nombre de scénarios")
 st.plotly_chart(fig, width="stretch")
+
+# --- 4. Quel mix d'hypothèques ? ---
+st.header("4. Quel mix d'hypothèques ?")
+st.write(
+    "Faut-il tout mettre en SARON, tout en taux fixe, ou découper le prêt en tranches ? "
+    "On compare les intérêts payés sur toute la durée, dans les mêmes scénarios de taux qu'à la section 3."
+)
+
+# Taux de départ : les derniers taux BNS, ou des valeurs de secours
+taux_actuels = {"SARON (3 ans)": 1.1, "Fixe 5 ans": 1.9, "Fixe 10 ans": 2.1}
+if historique_taux is not None:
+    for produit in taux_actuels:
+        taux_actuels[produit] = historique_taux[historique_taux["Produit"] == produit].iloc[-1]["Value"]
+
+mix = comparer_mix(
+    montant=cap["pret"],
+    annees=annees,
+    saron_depart=taux_actuels["SARON (3 ans)"] / 100,
+    fixe5_depart=taux_actuels["Fixe 5 ans"] / 100,
+    fixe10_depart=taux_actuels["Fixe 10 ans"] / 100,
+    volatilite=taux_volatilite,
+    n=n,
+)
+
+fig = px.scatter(
+    mix, x="Coût moyen", y="Coût si ça tourne mal", text="Stratégie",
+    labels={"Coût moyen": "Coût moyen des intérêts (CHF)", "Coût si ça tourne mal": "Coût dans les 10 % pires scénarios (CHF)"},
+)
+fig.update_traces(textposition="top center", marker_size=12)
+st.plotly_chart(fig, width="stretch")
+st.caption("En bas à gauche : moins cher et moins risqué. Plus un point est haut, plus la facture peut grimper si les taux montent.")
+
+st.dataframe(
+    mix.style.format({col: "{:,.0f} CHF" for col in mix.columns if col != "Stratégie"}),
+    hide_index=True,
+)
+st.caption(
+    f"Taux de départ : SARON {taux_actuels['SARON (3 ans)']:.2f} %, fixe 5 ans {taux_actuels['Fixe 5 ans']:.2f} %, "
+    f"fixe 10 ans {taux_actuels['Fixe 10 ans']:.2f} %. À chaque échéance, un taux fixe est renouvelé au SARON du moment "
+    "plus la même prime qu'aujourd'hui. L'amortissement n'est pas pris en compte ici."
+)

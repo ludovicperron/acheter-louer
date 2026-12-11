@@ -32,11 +32,7 @@ Elle reprend le raisonnement d'un conseiller hypothécaire, en trois étapes :
 Il faut Python 3.
 
 ```bash
-<<<<<<< HEAD
 git clone https://github.com/ludovicperron/acheter-louer.git
-=======
-git clone <https://github.com/ludovicperron/acheter-louer.git>
->>>>>>> fdbe580 (Add mortgage mix comparison)
 cd acheter-louer
 python3 -m venv .venv
 source .venv/bin/activate
